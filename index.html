@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code برای اپ تعمیرگاه</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .qr-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        .instructions {
+            text-align: right;
+            margin: 20px 0;
+            padding: 15px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            border-right: 4px solid #0284c7;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+        .url-box {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖨️ اپ مدیریت تعمیرگاه پرینتر</h1>
+        
+        <div class="qr-container">
+            <div id="qrcode"></div>
+            <p style="margin-top: 15px; color: #64748b;">QR Code را با دوربین گوشی اسکن کنید</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>راهنمای نصب:</h3>
+            <div class="step">1. QR Code را با دوربین گوشی اسکن کنید</div>
+            <div class="step">2. لینک باز شده را در مرورگر گوشی ببینید</div>
+            <div class="step">3. دکمه "نصب اپ" را فشار دهید</div>
+            <div class="step">4. اپ روی صفحه اصلی گوشی نصب می‌شود</div>
+        </div>
+
+        <div style="margin: 20px 0;">
+            <h3>یا از لینک مستقیم استفاده کنید:</h3>
+            <div class="url-box" id="app-url">
+                لینک اپ اینجا نمایش داده می‌شود
+            </div>
+            <button onclick="copyUrl()" style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+                کپی لینک
+            </button>
+        </div>
+
+        <div style="background: #fef3c7; padding: 15px; border-radius: 8px; margin: 20px 0; border-right: 4px solid #f59e0b;">
+            <strong>نکته:</strong> برای نصب PWA، اپ باید روی یک سرور HTTPS قرار گیرد. می‌توانید از سرویس‌های رایگان مثل GitHub Pages، Netlify یا Vercel استفاده کنید.
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #f0fdf4; border-radius: 8px;">
+            <h3>مزایای PWA:</h3>
+            <div style="text-align: right;">
+                ✅ کار آفلاین<br>
+                ✅ نصب آسان بدون App Store<br>
+                ✅ سایز کم<br>
+                ✅ به‌روزرسانی خودکار<br>
+                ✅ دسترسی سریع از صفحه اصلی<br>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        // Generate QR Code
+        function generateQR() {
+            // You would replace this with your actual hosted URL
+            const appUrl = window.location.href.replace('qr_code_generator', 'printer-shop');
+            
+            // Update URL display
+            document.getElementById('app-url').textContent = appUrl;
+            
+            // Generate QR Code
+            const qr = new QRious({
+                element: document.getElementById('qrcode'),
+                size: 200,
+                value: appUrl,
+                foreground: '#2563eb',
+                background: '#ffffff'
+            });
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('app-url').textContent;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('لینک کپی شد!');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('لینک کپی شد!');
+            }
+        }
+
+        // Create QR code element
+        const qrDiv = document.getElementById('qrcode');
+        const canvas = document.createElement('canvas');
+        qrDiv.appendChild(canvas);
+
+        // Generate QR code when page loads
+        window.addEventListener('load', generateQR);
+    </script>
+</body>
+</html>
