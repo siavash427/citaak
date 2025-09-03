@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت تعمیرگاه پرینتر</title>
+    <meta name="description" content="سیستم جامع مدیریت تعمیرگاه پرینترهای لیزری">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogItin2YXYryDZhdiv24zYsdmK2Kog2KrYudmF24zYsdit2KfZhyDZvtix24zZhtiq2YEiLAogICJzaG9ydF9uYW1lIjogItiq2LnZhdmK2LHar9in2YciLAogICJkZXNjcmlwdGlvbiI6ICLYs9mK2LPYqtmFINis2KfZhdi5INmF2K/bjNix24zYqiDYqti52YXbjNix2q/Yp9mHIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOWZhZmIiLAogICJ0aGVtZV9jb2xvciI6ICIjMjU2M2ViIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTWpRaUlHaGxhV2RvZEQwaU1qUWlJSFpwWlhkQ2IzZzlJakFnTUNBeU5DQXlOQ0lnWm1sc2JEMGlJekkxTmpObFlpSStQSEJoZEdnZ1pEMGlUVEV5SURaRE9TNHpORGtnTmlBMklERTBTRGcwVlRSa0xURWdOUzR6TlMweElDNDROUzB4Y3pFeExqWXhMVEVnTVROdU1rTXhOaTQyTmlBeE5pQXhPUzR6TkNBeE5pQXlOVjlzTkNBMUl6SXlMak0wSURFeElDMHhMalEySURoakxUSTRMakVnTUMwMExUVXVNVGhUTVRKZ05tcDBWVVJJWm1WWGQ0TndjRWR6WjJMbklWQ3g4VFlGZXJ0bEVRZFFtSWpCbUJBIiwKICAgICAgInNpemVzIjogIjI0eDI0IiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTWpRaUlHaGxhV2RvZEQwaU1qUWlJSFpwWlhkQ2IzZzlJakFnTUNBeU5DQXlOQ0lnWm1sc2JEMGlJekkxTmpObFlpSStQSEJoZEdnZ1pEMGlUVEV5SURaRE9TNHpORGtnTmlBMklERTBTRGcwVlRSa0xURWdOUzR6TlMweElDNDROUzB4Y3pFeExqWXhMVEVnTVROdU1rTXhOaTQyTmlBeE5pQXhPUzR6TkNBeE5pQXlOVjlzTkNBMUl6SXlMak0wSURFeElDMHhMalEySURoakxUSTRMakVnTUMwMExUVXVNVGhUTVRKZ05tcDBWVVJJWm1GWWQ0TndjRWR6WjJMbklWQ3g4VFlGZXJ0bEVRZFFtSWpCbUJBIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f9fafb;
+            direction: rtl;
+        }
+        
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: #f9fafb;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+        
+        .content {
+            padding-bottom: 5rem;
+        }
+        
+        .tab-content {
+            padding: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 2rem;
+            height: 2rem;
+            margin: 0 auto 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .customer-item, .repair-item, .part-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .customer-item:last-child, .repair-item:last-child, .part-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .item-details {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .low-stock {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+        
+        .low-stock .part-name {
+            color: #dc2626;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 0.5rem 0;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            text-decoration: none;
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+        
+        .nav-item.active {
+            color: #2563eb;
+        }
+        
+        .nav-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            color: #9ca3af;
+        }
+        
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-small {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.7rem;
+            border-radius: 0.25rem;
+        }
+        
+        .btn-success {
+            background: #059669;
+        }
+        
+        .btn-danger {
+            background: #dc2626;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-title {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #991b1b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .alert-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.5rem;
+        }
+        
+        .alert-content {
+            font-size: 0.8rem;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>مدیریت تعمیرگاه پرینتر</h1>
+            <p>سیستم جامع مدیریت کسب و کار</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <div class="stat-value" id="today-repairs">2</div>
+                        <div class="stat-label">تعمیر امروز</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-value" id="pending-repairs">1</div>
+                        <div class="stat-label">در انتظار</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="completed-repairs">1</div>
+                        <div class="stat-label">تکمیل شده</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value" id="today-revenue">450,000</div>
+                        <div class="stat-label">درآمد امروز (ت)</div>
+                    </div>
+                </div>
+
+                <div class="alert" id="low-stock-alert">
+                    <div class="alert-title">
+                        <span class="alert-icon">⚠️</span>
+                        هشدار موجودی کم
+                    </div>
+                    <div class="alert-content">
+                        درام HP 85A: 3 عدد باقی مانده<br>
+                        فیوزر HP P1102: 2 عدد باقی مانده
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>فعالیت‌های اخیر</h3>
+                    <div class="repair-item">
+                        <div class="item-info">
+                            <div class="item-name">احمد محمدی</div>
+                            <div class="item-details">HP LaserJet P1102</div>
+                        </div>
+                        <span class="status-badge status-pending">در حال تعمیر</span>
+                    </div>
+                    <div class="repair-item">
+                        <div class="item-info">
+                            <div class="item-name">فاطمه احمدی</div>
+                            <div class="item-details">Canon LBP2900</div>
+                        </div>
+                        <span class="status-badge status-completed">تکمیل شده</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers-tab" class="tab-content hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.2rem; font-weight: bold;">مشتریان</h2>
+                    <button class="btn" onclick="addCustomer()">افزودن +</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="جستجوی مشتری..." id="customer-search">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="card" id="customers-list">
+                    <div class="customer-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">👤</span>
+                            <div class="item-info">
+                                <div class="item-name">احمد محمدی</div>
+                                <div class="item-details">📞 09121234567</div>
+                            </div>
+                        </div>
+                        <div class="item-details">آخرین سرویس: 1403/06/15</div>
+                    </div>
+                    <div class="customer-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">👤</span>
+                            <div class="item-info">
+                                <div class="item-name">فاطمه احمدی</div>
+                                <div class="item-details">📞 09351234567</div>
+                            </div>
+                        </div>
+                        <div class="item-details">آخرین سرویس: 1403/06/10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repairs Tab -->
+            <div id="repairs-tab" class="tab-content hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.2rem; font-weight: bold;">تعمیرات</h2>
+                    <button class="btn" onclick="addRepair()">افزودن +</button>
+                </div>
+
+                <div class="card">
+                    <div class="repair-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">🖨️</span>
+                            <div class="item-info">
+                                <div class="item-name">احمد محمدی</div>
+                                <div class="item-details">HP LaserJet P1102 - مشکل در چاپ</div>
+                                <div class="item-details">تاریخ: 1403/06/15</div>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <span class="status-badge status-pending">در حال تعمیر</span>
+                            <div style="margin-top: 0.5rem;">
+                                <button class="btn btn-small btn-success" onclick="completeRepair(1)">تکمیل</button>
+                                <button class="btn btn-small btn-danger" onclick="cancelRepair(1)">لغو</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="repair-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">🖨️</span>
+                            <div class="item-info">
+                                <div class="item-name">فاطمه احمدی</div>
+                                <div class="item-details">Canon LBP2900 - پیغام خطای تونر</div>
+                                <div class="item-details">تاریخ: 1403/06/10</div>
+                                <div class="item-details" style="color: #059669; font-weight: 600;">هزینه: 450,000 تومان</div>
+                            </div>
+                        </div>
+                        <span class="status-badge status-completed">تکمیل شده</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parts Tab -->
+            <div id="parts-tab" class="tab-content hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.2rem; font-weight: bold;">قطعات و لوازم</h2>
+                    <button class="btn" onclick="addPart()">افزودن +</button>
+                </div>
+
+                <div class="card">
+                    <div class="part-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">📦</span>
+                            <div class="item-info">
+                                <div class="item-name">تونر HP 85A</div>
+                                <div class="item-details">قیمت: 380,000 تومان</div>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #059669;">15 عدد</div>
+                        </div>
+                    </div>
+
+                    <div class="part-item">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">📦</span>
+                            <div class="item-info">
+                                <div class="item-name">تونر Canon 303</div>
+                                <div class="item-details">قیمت: 420,000 تومان</div>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #059669;">8 عدد</div>
+                        </div>
+                    </div>
+
+                    <div class="part-item low-stock">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">📦</span>
+                            <div class="item-info">
+                                <div class="item-name part-name">درام HP 85A</div>
+                                <div class="item-details">قیمت: 650,000 تومان</div>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #dc2626;">3 عدد</div>
+                            <div style="font-size: 0.7rem; color: #dc2626;">موجودی کم!</div>
+                        </div>
+                    </div>
+
+                    <div class="part-item low-stock">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 0.75rem;">📦</span>
+                            <div class="item-info">
+                                <div class="item-name part-name">فیوزر HP P1102</div>
+                                <div class="item-details">قیمت: 890,000 تومان</div>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #dc2626;">2 عدد</div>
+                            <div style="font-size: 0.7rem; color: #dc2626;">موجودی کم!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-tab" class="tab-content hidden">
+                <h2 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem;">گزارشات</h2>
+                
+                <div class="card">
+                    <h3>📊 گزارش ماهانه</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center;">
+                        <div>
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #059669;">450,000</div>
+                            <div style="font-size: 0.8rem; color: #6b7280;">درآمد این ماه (تومان)</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #2563eb;">2</div>
+                            <div style="font-size: 0.8rem; color: #6b7280;">تعمیرات این ماه</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏆 پرفروش‌ترین قطعات</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                        <span>تونر HP 85A</span>
+                        <span style="font-weight: 600;">12 فروش</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                        <span>تونر Canon 303</span>
+                        <span style="font-weight: 600;">8 فروش</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                        <span>درام HP 85A</span>
+                        <span style="font-weight: 600;">5 فروش</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⭐ مشتریان VIP</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                        <div style="display: flex; align-items: center;">
+                            <span style="color: #fbbf24; margin-left: 0.5rem;">⭐</span>
+                            <span>احمد محمدی</span>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #6b7280;">3 سرویس</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                        <div style="display: flex; align-items: center;">
+                            <span style="color: #fbbf24; margin-left: 0.5rem;">⭐</span>
+                            <span>فاطمه احمدی</span>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #6b7280;">2 سرویس</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="showTab('reports')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">گزارشات</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Customer Management
+        function addCustomer() {
+            const name = prompt('نام مشتری:');
+            const phone = prompt('شماره تلفن:');
+            
+            if (name && phone) {
+                const customersList = document.getElementById('customers-list');
+                const customerItem = document.createElement('div');
+                customerItem.className = 'customer-item';
+                customerItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <span style="font-size: 1.5rem; margin-left: 0.75rem;">👤</span>
+                        <div class="item-info">
+                            <div class="item-name">${name}</div>
+                            <div class="item-details">📞 ${phone}</div>
+                        </div>
+                    </div>
+                    <div class="item-details">آخرین سرویس: ${getCurrentDate()}</div>
+                `;
+                customersList.appendChild(customerItem);
+                
+                // Store in localStorage if available
+                saveData('customers', name, phone);
+            }
+        }
+
+        // Repair Management
+        function addRepair() {
+            const customer = prompt('نام مشتری:');
+            const device = prompt('نوع دستگاه (مثال: HP LaserJet P1102):');
+            const issue = prompt('مشکل دستگاه:');
+            
+            if (customer && device && issue) {
+                alert(`تعمیر جدید ثبت شد:\nمشتری: ${customer}\nدستگاه: ${device}\nمشکل: ${issue}`);
+                // Here you would add the repair to the UI and storage
+                updateStats();
+            }
+        }
+
+        function completeRepair(repairId) {
+            const cost = prompt('هزینه تعمیر (تومان):');
+            if (cost) {
+                alert(`تعمیر با موفقیت تکمیل شد.\nهزینه: ${parseInt(cost).toLocaleString()} تومان`);
+                updateStats();
+            }
+        }
+
+        function cancelRepair(repairId) {
+            if (confirm('آیا از لغو این تعمیر مطمئن هستید؟')) {
+                alert('تعمیر لغو شد.');
+                updateStats();
+            }
+        }
+
+        // Parts Management
+        function addPart() {
+            const name = prompt('نام قطعه:');
+            const stock = prompt('موجودی:');
+            const price = prompt('قیمت (تومان):');
+            
+            if (name && stock && price) {
+                alert(`قطعه جدید اضافه شد:\n${name}\nموجودی: ${stock} عدد\nقیمت: ${parseInt(price).toLocaleString()} تومان`);
+            }
+        }
+
+        // Utility Functions
+        function getCurrentDate() {
+            const now = new Date();
+            return now.toLocaleDateString('fa-IR');
+        }
+
+        function updateStats() {
+            // Update dashboard statistics
+            // This would fetch real data in a full implementation
+        }
+
+        function saveData(type, ...data) {
+            // Save data to localStorage or send to server
+            try {
+                const stored = JSON.parse(localStorage.getItem(type) || '[]');
+                stored.push({ data, date: getCurrentDate() });
+                localStorage.setItem(type, JSON.stringify(stored));
+            } catch (e) {
+                console.log('Storage not available');
+            }
+        }
+
+        // Search Functionality
+        document.getElementById('customer-search')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const customers = document.querySelectorAll('.customer-item');
+            
+            customers.forEach(customer => {
+                const name = customer.querySelector('.item-name').textContent.toLowerCase();
+                const phone = customer.querySelector('.item-details').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || phone.includes(searchTerm)) {
+                    customer.style.display = 'flex';
+                } else {
+                    customer.style.display = 'none';
+                }
+            });
+        });
+
+        // PWA Installation
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installButton = document.createElement('button');
+            installButton.textContent = 'نصب اپ';
+            installButton.className = 'btn';
+            installButton.style.position = 'fixed';
+            installButton.style.top = '10px';
+            installButton.style.left = '10px';
+            installButton.style.zIndex = '1000';
+            
+            installButton.addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                        installButton.remove();
+                    }
+                    deferredPrompt = null;
+                });
+            });
+            
+            document.body.appendChild(installButton);
+        });
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'printer-shop-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then((cache) => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', (event) => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then((response) => {
+                                    return response || fetch(event.request);
+                                })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved data if available
+            try {
+                const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+                console.log('Loaded customers:', customers.length);
+            } catch (e) {
+                console.log('No saved data available');
+            }
+        });
+
+        // Offline detection
+        window.addEventListener('online', () => {
+            document.body.style.borderTop = '3px solid #10b981';
+            setTimeout(() => {
+                document.body.style.borderTop = 'none';
+            }, 3000);
+        });
+
+        window.addEventListener('offline', () => {
+            document.body.style.borderTop = '3px solid #f59e0b';
+        });
+    </script>
+</body>
+</html>nav-item active" onclick="showTab('dashboard')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">داشبورد</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showTab('customers')">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">مشتریان</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showTab('repairs')">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">تعمیرات</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showTab('parts')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">قطعات</span>
+            </a>
+            <a href="#" class="
